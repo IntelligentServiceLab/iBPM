@@ -1,0 +1,5 @@
+digraph ExpenseApproval {
+  "START_NODE" -> "Submit expense";
+  "Submit expense" -> "Approve expense";
+  "Approve expense" -> "END_NODE";
+}

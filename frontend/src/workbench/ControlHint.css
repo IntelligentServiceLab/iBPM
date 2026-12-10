@@ -1,0 +1,6 @@
+.control-hint { position:relative; display:inline-flex; align-items:center; flex-shrink:0; }
+.control-hint-copy { position:absolute; z-index:150; top:calc(100% + 12px); right:0; width:max-content; max-width:min(300px,calc(100vw - 40px)); padding:11px 14px; border:1px solid #dce4df; border-radius:10px; background:#fff; color:#171c19; box-shadow:0 6px 20px #173e3014; font:400 14px/1.5 "Segoe UI",sans-serif; text-align:left; white-space:normal; pointer-events:none; opacity:0; visibility:hidden; transform:translateY(-3px); transition:opacity .12s,transform .12s,visibility .12s; }
+.control-hint-copy::before { content:""; position:absolute; top:-5px; right:18px; width:8px; height:8px; border-top:1px solid #dce4df; border-left:1px solid #dce4df; background:#fff; transform:rotate(45deg); }
+.control-hint:not([data-dismissed=true]):is(:hover,:focus-within) > .control-hint-copy { opacity:1; visibility:visible; transform:translateY(0); transition-delay:.25s; }
+.control-hint:has(> [aria-expanded=true]) > .control-hint-copy { display:none; }
+@media(prefers-reduced-motion:reduce) { .control-hint-copy { transition:none; } }
