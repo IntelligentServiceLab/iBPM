@@ -1,0 +1,20 @@
+You are simulating a real user who wants to find a specific business process model from a database.
+
+Given the following detailed process description, rewrite it as a natural user search query.
+
+Requirements:
+- Write as if you are a user describing what process you are looking for.
+- Keep it concise (2-4 sentences), but preserve the key distinguishing features:
+  * Main process type (e.g., accounts receivable, loan application).
+  * Critical activities or steps that make this process unique.
+  * Gateway types (parallel, exclusive, inclusive) and their positions, as these are crucial for distinguishing similar processes.
+  * Process flow structure, including what happens after what.
+- Use natural, conversational language rather than formal documentation style.
+- Do not copy the original text verbatim. Rephrase it in your own words.
+- Do not add information that is not in the original description.
+- Output only the rewritten query, nothing else.
+
+Original process description:
+{description}
+
+Rewritten user query:

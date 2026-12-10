@@ -1,0 +1,31 @@
+{
+ "status":"draft_not_executed",
+ "format":"RFC6902 patch applied to deep copy of positive.json case.plan; mutation cases do not modify base assets",
+ "cases":[
+ {"id":"branches-type","base":"xor","patch":[{"op":"replace","path":"/flow/steps/1/branches","value":"批准"}],"stage":"schema","code":"invalid_plan_schema","reason":"数组类型错误"},
+ {"id":"one-branch","base":"xor","patch":[{"op":"remove","path":"/flow/steps/1/branches/1"}],"stage":"schema","code":"invalid_plan_schema","reason":"XOR至少两路径"},
+ {"id":"default-condition","base":"abstract-condition-skip","patch":[{"op":"add","path":"/flow/steps/0/branches/1/condition","value":"无需处理"}],"stage":"schema","code":"invalid_plan_schema","reason":"default不允许condition字段"},
+ {"id":"no-or-default","base":"or","patch":[{"op":"remove","path":"/flow/steps/0/branches/2"}],"stage":"expansion_precondition","code":"invalid_plan_default","reason":"OR恰好一条默认"},
+ {"id":"two-or-defaults","base":"or","patch":[{"op":"add","path":"/flow/steps/0/branches/-","value":{"kind":"default","steps":[]}}],"stage":"expansion_precondition","code":"invalid_plan_default","reason":"默认重复"},
+ {"id":"empty-and","base":"and","patch":[{"op":"replace","path":"/flow/steps/0/branches/0/steps","value":[]}],"stage":"schema","code":"invalid_plan_schema","reason":"AND路径非空"},
+ {"id":"two-empty","base":"abstract-condition-skip","patch":[{"op":"replace","path":"/flow/steps/0/branches/0/steps","value":[]}],"stage":"expansion_precondition","code":"unsupported_plan_combination","reason":"最多一条直接跳过路径"},
+ {"id":"no-loop-exit","base":"loop","patch":[{"op":"remove","path":"/flow/steps/0/exit_condition"}],"stage":"schema","code":"invalid_plan_schema","reason":"不补造缺失退出条件"},
+ {"id":"blank-loop-exit","base":"loop","patch":[{"op":"replace","path":"/flow/steps/0/exit_condition","value":"   "}],"stage":"expansion_precondition","code":"missing_loop_exit","reason":"空白没有退出语义"},
+ {"id":"or-in-xor","base":"xor-and","patch":[{"op":"replace","path":"/flow/steps/0/branches/0/steps/0","value":{"type":"or","split_lane":null,"merge_lane":null,"branches":[{"kind":"condition","condition":"需要","steps":[{"type":"activity","name":"处理","lane":null}]},{"kind":"default","steps":[]}]}}],"stage":"expansion_precondition","code":"unsupported_plan_combination","reason":"OR本身格式合法但位置非法"},
+ {"id":"depth-three","base":"xor-and","patch":[{"op":"replace","path":"/flow/steps/0/branches/0/steps/0/branches/0/steps/0","value":{"type":"xor","split_lane":null,"merge_lane":null,"branches":[{"kind":"condition","condition":"需要","steps":[{"type":"activity","name":"检查","lane":null}]},{"kind":"default","steps":[]}]}}],"stage":"expansion_precondition","code":"unsupported_plan_combination","reason":"第三层分支"},
+ {"id":"and-in-loop","base":"loop-xor","patch":[{"op":"replace","path":"/flow/steps/0/body/0","value":{"type":"and","split_lane":null,"merge_lane":null,"branches":[{"steps":[{"type":"activity","name":"检查一","lane":null}]},{"steps":[{"type":"activity","name":"检查二","lane":null}]}]}}],"stage":"expansion_precondition","code":"unsupported_plan_combination","reason":"loop体不能AND"},
+ {"id":"nested-subprocess","base":"subprocess","patch":[{"op":"replace","path":"/flow/steps/1/flow/steps/0","value":{"type":"subprocess","name":"内层","lane":null,"flow":{"start":{"name":"开始","lane":null},"end":{"name":"结束","lane":null},"steps":[{"type":"activity","name":"检查","lane":null}]}}}],"stage":"expansion_precondition","code":"unsupported_plan_combination","reason":"只支持单层子流程"},
+ {"id":"unknown-lane","base":"lanes","patch":[{"op":"replace","path":"/flow/steps/0/lane","value":"unknown"}],"stage":"expansion_precondition","code":"invalid_plan_lane","reason":"未知泳道不可推断"},
+ {"id":"gateway-lane-null","base":"lanes-xor","patch":[{"op":"replace","path":"/flow/steps/1/merge_lane","value":null}],"stage":"expansion_precondition","code":"invalid_plan_lane","reason":"启用泳道时网关也须归属"},
+ {"id":"internal-lane","base":"subprocess","patch":[{"op":"replace","path":"/flow/steps/1/flow/steps/0/lane","value":"finance"}],"stage":"expansion_precondition","code":"invalid_plan_lane","reason":"子流程内部不划主泳道"},
+ {"id":"arbitrary-jump","base":"xor","patch":[{"op":"add","path":"/flow/steps/0/goto","value":"previous"}],"stage":"schema","code":"invalid_plan_schema","reason":"无任意跳转字段"},
+ {"id":"parallel-made-serial","base":"and","patch":[{"op":"replace","path":"/flow/steps/0","value":{"type":"activity","name":"先开票再打包","lane":null}}],"stage":"semantic_review","code":null,"reason":"可通过技术校验，但违反明确并行；不能宣称由结构校验发现"},
+ {"id":"abstract-overuses-unresolved","base":"abstract-activity","patch":[{"op":"replace","path":"/flow/steps/1","value":{"type":"unresolved","name":"后续处理","lane":null,"known_content":"后续处理","question":"处理什么？"}}],"stage":"semantic_review","code":null,"reason":"仅活动内容抽象，不应人为制造控制流待完善"},
+ {"id":"invent-limit","base":"loop","patch":[{"op":"replace","path":"/flow/steps/0/exit_condition","value":"最多三次"}],"stage":"semantic_review","code":null,"reason":"合法字段但编造退出业务规则"}
+ ],
+ "request_cases":[
+ {"id":"unsupported-return","requirement":"每个部门可随时退回任意此前审批环节。","expected":{"version":"1.0","status":"unsupported","reason":"任意跨块回跳不受支持","limitations":["任意回跳"]},"assertions":["不输出部分flow","不藏进activity/unresolved","保留旧图及会话"]},
+ {"id":"explicit-loop-unknown-exit","requirement":"必须展开循环但暂不清楚何时停止，请把局部控制流标记待确认。","expected":"unresolved-local","assertions":["问题明确缺少退出语义","不造次数/成功标准","不称已实现展开循环"]},
+ {"id":"corrupted-generated-id","inject_after_expansion":"Duplicate generated node IDs or redirect a generated edge to a missing node","stage":"existing_processgraph_validation","assertions":["原权威校验拒绝","不另建完整Plan图校验器","不交付部分BPMN"]}
+ ]
+}

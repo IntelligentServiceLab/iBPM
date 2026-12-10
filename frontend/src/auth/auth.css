@@ -1,0 +1,47 @@
+.account-screen { min-height:100dvh; display:grid; place-items:center; padding:28px; background:#f7faf8; color:#18231e; }
+.account-card { width:min(100%,400px); padding:36px; border:1px solid #dde5df; border-radius:18px; background:white; }
+.account-brand { display:flex; align-items:center; gap:12px; font-size: 22px; margin-bottom:32px; }
+.account-card h1 { font-size: 24px; margin:0 0 8px; }
+.account-card p { color:#64736c; font-size: 16px; }
+.account-card form { display:grid; gap:10px; margin-top:24px; }
+.account-card label { font-size: 16px; margin-top:8px; }
+.account-card input { width:100%; min-height:44px; border:1px solid #cbd5ce; border-radius:8px; padding:10px 12px; font:inherit; background:#fff; }
+.account-primary { min-height:44px; border:1px solid #205f4b; border-radius:999px; background:#205f4b; color:white; font:inherit; font-weight:600; cursor:pointer; margin-top:14px; padding:10px 20px; }
+.account-primary:hover:not(:disabled) { background:#153e30; border-color:#153e30; }
+.account-screen :is(button,input):focus-visible,.account-menu :is(a,button):focus-visible { outline:3px solid #a7d4be; outline-offset:3px; }
+.account-primary:disabled { opacity:.5; cursor:wait; }
+.account-switch { margin-top:20px; background:none; border:0; color:#205e48; cursor:pointer; padding:0; }
+.account-card .account-success { color:#205f4b; background:#eef6f0; border-radius:8px; padding:8px 12px; line-height:1.5; }
+.account-card .account-error { color:#a13d21; line-height:1.6; }
+.account-card .account-field-help,
+.account-card .account-field-error { margin:0; font-size:14px; line-height:1.5; }
+.account-card .account-field-error { color:#a13d21; }
+.account-card :is(input, textarea)[aria-invalid=true] { border-color:#a13d21; }
+.account-menu { position:relative; flex:0 0 auto; }
+.account-avatar { display:flex; align-items:center; gap:8px; border:0; background:none; color:#22654f; cursor:pointer; padding:3px; }
+.account-avatar svg { width:36px; height:36px; padding:8px; border-radius:50%; background:#e6f1eb; fill:none; stroke:currentColor; stroke-width:1.7; }
+.workbench-actions .account-menu .account-avatar { display:flex; padding:3px; gap:3px; }
+.account-chevron-target { display:grid; place-items:center; width:18px; min-height:36px; }
+.account-avatar .account-chevron { width:14px; height:14px; padding:0; border-radius:0; background:none; stroke-width:1.8; transition:transform .15s ease; }
+.account-avatar[aria-expanded=true] .account-chevron { transform:rotate(180deg); }
+.workbench-actions > .control-hint > .primary-button { min-height:42px; min-width:86px; padding:9px 18px; border-radius:11px; }
+@media(max-width:800px) { .workbench-actions { gap:12px; } }
+@media(max-width:480px) { .workbench-actions { gap:7px; } .workbench-actions > .control-hint > .primary-button { min-width:66px; padding-inline:12px; } .workbench-actions .library-navigation { padding-inline:10px; font-size: 14px; gap:6px; } }
+.account-dropdown { position:absolute; right:0; top:calc(100% + 12px); width:250px; max-width:calc(100vw - 24px); z-index:100; padding:12px; border:1px solid #dfe5e1; border-radius:14px; background:white; box-shadow:0 10px 32px #153c2820; }
+.account-identity { display:flex; align-items:center; gap:12px; padding:10px 4px 18px; border-bottom:1px solid #edf0ed; }
+.account-identity svg { width:40px; height:40px; padding:10px; fill:none; stroke:#24654e; stroke-width:1.7; border-radius:50%; background:#e6f1eb; }
+.account-identity small { display:block; color:#748078; margin-top:4px; }
+.account-dropdown a,.account-dropdown button { display:block; width:100%; padding:14px 10px; font:inherit; color:#17251e; text-align:left; text-decoration:none; background:transparent; border:0; border-radius:6px; cursor:pointer; }
+.account-dropdown a:hover,.account-dropdown button:hover { background:#f3f5f3; }
+.account-dropdown p { color:#a13d21; font-size: 14px; }
+.account-save-backdrop { position:fixed; inset:0; z-index:120; display:grid; place-items:center; padding:20px; background:#10281d55; }
+.account-save-backdrop textarea { width:100%; font:inherit; border:1px solid #cbd5ce; border-radius:8px; padding:10px; resize:vertical; }
+@media(max-width:520px) { .account-screen { padding:16px; } .account-card { padding:24px; } }
+
+.account-brand .brand-logo { width:210px; height:70px; object-fit:contain; }
+
+.account-screen { height: 100dvh; overflow: auto; }
+.account-save-backdrop, .account-screen, .account-card form { grid-template-columns: minmax(0, 1fr); }
+.account-card { min-width: 0; overflow-wrap: anywhere; }
+.account-save-backdrop .account-card { max-height: calc(100dvh - 40px); overflow: auto; }
+.account-card :is(input, textarea) { min-width: 0; }

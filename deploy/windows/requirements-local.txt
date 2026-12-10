@@ -1,0 +1,7 @@
+# Install a CUDA-enabled PyTorch wheel compatible with your GPU and driver first.
+# Then install this GPU overlay. Runtime verification is required on the target host.
+-r ../linux/requirements-cpu.txt
+transformers==5.5.0
+peft==0.18.1
+bitsandbytes==0.49.2
+accelerate==1.13.0

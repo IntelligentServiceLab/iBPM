@@ -1,0 +1,15 @@
+# Install torch separately from the CPU wheel index. These are direct pins
+# used by the release acceptance environment on Windows x64 / Python 3.11.
+argon2-cffi==25.1.0
+fastapi==0.143.3
+httpx==0.28.1
+langchain-core==1.6.12
+langchain-openai==1.7.2
+numpy==2.4.6
+openai==3.33.0
+pydantic==2.14.1
+pydantic-settings==2.16.0
+pydot==4.0.1
+python-dotenv==1.2.4
+rank-bm25==0.2.2
+uvicorn==0.54.0

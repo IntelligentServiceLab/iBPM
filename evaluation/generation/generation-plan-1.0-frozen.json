@@ -1,0 +1,832 @@
+{
+  "status": "frozen",
+  "date": "2026-10-20",
+  "contract_version": "1.0",
+  "annotation_version": "1.0",
+  "target_graph": "1.1",
+  "production_default_changed": false,
+  "schema": {
+    "$defs": {
+      "Activity": {
+        "additionalProperties": false,
+        "properties": {
+          "name": {
+            "maxLength": 1000,
+            "minLength": 1,
+            "title": "Name",
+            "type": "string"
+          },
+          "lane": {
+            "anyOf": [
+              {
+                "maxLength": 100,
+                "minLength": 1,
+                "pattern": "^[A-Za-z_][A-Za-z0-9_]*$",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Lane"
+          },
+          "type": {
+            "const": "activity",
+            "title": "Type",
+            "type": "string"
+          }
+        },
+        "required": [
+          "name",
+          "lane",
+          "type"
+        ],
+        "title": "Activity",
+        "type": "object"
+      },
+      "ConditionBranch": {
+        "additionalProperties": false,
+        "properties": {
+          "kind": {
+            "const": "condition",
+            "title": "Kind",
+            "type": "string"
+          },
+          "condition": {
+            "maxLength": 1000,
+            "minLength": 1,
+            "title": "Condition",
+            "type": "string"
+          },
+          "steps": {
+            "items": {
+              "discriminator": {
+                "mapping": {
+                  "activity": "#/$defs/Activity",
+                  "and": "#/$defs/Parallel",
+                  "loop": "#/$defs/Loop",
+                  "or": "#/$defs/Inclusive",
+                  "subprocess": "#/$defs/Subprocess",
+                  "unresolved": "#/$defs/Unresolved",
+                  "xor": "#/$defs/Exclusive"
+                },
+                "propertyName": "type"
+              },
+              "oneOf": [
+                {
+                  "$ref": "#/$defs/Activity"
+                },
+                {
+                  "$ref": "#/$defs/Unresolved"
+                },
+                {
+                  "$ref": "#/$defs/Exclusive"
+                },
+                {
+                  "$ref": "#/$defs/Inclusive"
+                },
+                {
+                  "$ref": "#/$defs/Parallel"
+                },
+                {
+                  "$ref": "#/$defs/Loop"
+                },
+                {
+                  "$ref": "#/$defs/Subprocess"
+                }
+              ]
+            },
+            "title": "Steps",
+            "type": "array"
+          }
+        },
+        "required": [
+          "kind",
+          "condition",
+          "steps"
+        ],
+        "title": "ConditionBranch",
+        "type": "object"
+      },
+      "DefaultBranch": {
+        "additionalProperties": false,
+        "properties": {
+          "kind": {
+            "const": "default",
+            "title": "Kind",
+            "type": "string"
+          },
+          "steps": {
+            "items": {
+              "discriminator": {
+                "mapping": {
+                  "activity": "#/$defs/Activity",
+                  "and": "#/$defs/Parallel",
+                  "loop": "#/$defs/Loop",
+                  "or": "#/$defs/Inclusive",
+                  "subprocess": "#/$defs/Subprocess",
+                  "unresolved": "#/$defs/Unresolved",
+                  "xor": "#/$defs/Exclusive"
+                },
+                "propertyName": "type"
+              },
+              "oneOf": [
+                {
+                  "$ref": "#/$defs/Activity"
+                },
+                {
+                  "$ref": "#/$defs/Unresolved"
+                },
+                {
+                  "$ref": "#/$defs/Exclusive"
+                },
+                {
+                  "$ref": "#/$defs/Inclusive"
+                },
+                {
+                  "$ref": "#/$defs/Parallel"
+                },
+                {
+                  "$ref": "#/$defs/Loop"
+                },
+                {
+                  "$ref": "#/$defs/Subprocess"
+                }
+              ]
+            },
+            "title": "Steps",
+            "type": "array"
+          }
+        },
+        "required": [
+          "kind",
+          "steps"
+        ],
+        "title": "DefaultBranch",
+        "type": "object"
+      },
+      "Endpoint": {
+        "additionalProperties": false,
+        "properties": {
+          "name": {
+            "maxLength": 1000,
+            "minLength": 1,
+            "title": "Name",
+            "type": "string"
+          },
+          "lane": {
+            "anyOf": [
+              {
+                "maxLength": 100,
+                "minLength": 1,
+                "pattern": "^[A-Za-z_][A-Za-z0-9_]*$",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Lane"
+          }
+        },
+        "required": [
+          "name",
+          "lane"
+        ],
+        "title": "Endpoint",
+        "type": "object"
+      },
+      "Exclusive": {
+        "additionalProperties": false,
+        "properties": {
+          "type": {
+            "const": "xor",
+            "title": "Type",
+            "type": "string"
+          },
+          "split_lane": {
+            "anyOf": [
+              {
+                "maxLength": 100,
+                "minLength": 1,
+                "pattern": "^[A-Za-z_][A-Za-z0-9_]*$",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Split Lane"
+          },
+          "merge_lane": {
+            "anyOf": [
+              {
+                "maxLength": 100,
+                "minLength": 1,
+                "pattern": "^[A-Za-z_][A-Za-z0-9_]*$",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Merge Lane"
+          },
+          "branches": {
+            "items": {
+              "discriminator": {
+                "mapping": {
+                  "condition": "#/$defs/ConditionBranch",
+                  "default": "#/$defs/DefaultBranch"
+                },
+                "propertyName": "kind"
+              },
+              "oneOf": [
+                {
+                  "$ref": "#/$defs/ConditionBranch"
+                },
+                {
+                  "$ref": "#/$defs/DefaultBranch"
+                }
+              ]
+            },
+            "maxItems": 20,
+            "minItems": 2,
+            "title": "Branches",
+            "type": "array"
+          }
+        },
+        "required": [
+          "type",
+          "split_lane",
+          "merge_lane",
+          "branches"
+        ],
+        "title": "Exclusive",
+        "type": "object"
+      },
+      "Flow": {
+        "additionalProperties": false,
+        "properties": {
+          "start": {
+            "$ref": "#/$defs/Endpoint"
+          },
+          "end": {
+            "$ref": "#/$defs/Endpoint"
+          },
+          "steps": {
+            "items": {
+              "discriminator": {
+                "mapping": {
+                  "activity": "#/$defs/Activity",
+                  "and": "#/$defs/Parallel",
+                  "loop": "#/$defs/Loop",
+                  "or": "#/$defs/Inclusive",
+                  "subprocess": "#/$defs/Subprocess",
+                  "unresolved": "#/$defs/Unresolved",
+                  "xor": "#/$defs/Exclusive"
+                },
+                "propertyName": "type"
+              },
+              "oneOf": [
+                {
+                  "$ref": "#/$defs/Activity"
+                },
+                {
+                  "$ref": "#/$defs/Unresolved"
+                },
+                {
+                  "$ref": "#/$defs/Exclusive"
+                },
+                {
+                  "$ref": "#/$defs/Inclusive"
+                },
+                {
+                  "$ref": "#/$defs/Parallel"
+                },
+                {
+                  "$ref": "#/$defs/Loop"
+                },
+                {
+                  "$ref": "#/$defs/Subprocess"
+                }
+              ]
+            },
+            "minItems": 1,
+            "title": "Steps",
+            "type": "array"
+          }
+        },
+        "required": [
+          "start",
+          "end",
+          "steps"
+        ],
+        "title": "Flow",
+        "type": "object"
+      },
+      "Inclusive": {
+        "additionalProperties": false,
+        "properties": {
+          "type": {
+            "const": "or",
+            "title": "Type",
+            "type": "string"
+          },
+          "split_lane": {
+            "anyOf": [
+              {
+                "maxLength": 100,
+                "minLength": 1,
+                "pattern": "^[A-Za-z_][A-Za-z0-9_]*$",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Split Lane"
+          },
+          "merge_lane": {
+            "anyOf": [
+              {
+                "maxLength": 100,
+                "minLength": 1,
+                "pattern": "^[A-Za-z_][A-Za-z0-9_]*$",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Merge Lane"
+          },
+          "branches": {
+            "items": {
+              "discriminator": {
+                "mapping": {
+                  "condition": "#/$defs/ConditionBranch",
+                  "default": "#/$defs/DefaultBranch"
+                },
+                "propertyName": "kind"
+              },
+              "oneOf": [
+                {
+                  "$ref": "#/$defs/ConditionBranch"
+                },
+                {
+                  "$ref": "#/$defs/DefaultBranch"
+                }
+              ]
+            },
+            "maxItems": 20,
+            "minItems": 2,
+            "title": "Branches",
+            "type": "array"
+          }
+        },
+        "required": [
+          "type",
+          "split_lane",
+          "merge_lane",
+          "branches"
+        ],
+        "title": "Inclusive",
+        "type": "object"
+      },
+      "Lane": {
+        "additionalProperties": false,
+        "properties": {
+          "key": {
+            "maxLength": 100,
+            "minLength": 1,
+            "pattern": "^[A-Za-z_][A-Za-z0-9_]*$",
+            "title": "Key",
+            "type": "string"
+          },
+          "name": {
+            "maxLength": 1000,
+            "minLength": 1,
+            "title": "Name",
+            "type": "string"
+          }
+        },
+        "required": [
+          "key",
+          "name"
+        ],
+        "title": "Lane",
+        "type": "object"
+      },
+      "Loop": {
+        "additionalProperties": false,
+        "properties": {
+          "type": {
+            "const": "loop",
+            "title": "Type",
+            "type": "string"
+          },
+          "entry_lane": {
+            "anyOf": [
+              {
+                "maxLength": 100,
+                "minLength": 1,
+                "pattern": "^[A-Za-z_][A-Za-z0-9_]*$",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Entry Lane"
+          },
+          "decision_lane": {
+            "anyOf": [
+              {
+                "maxLength": 100,
+                "minLength": 1,
+                "pattern": "^[A-Za-z_][A-Za-z0-9_]*$",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Decision Lane"
+          },
+          "body": {
+            "items": {
+              "discriminator": {
+                "mapping": {
+                  "activity": "#/$defs/Activity",
+                  "and": "#/$defs/Parallel",
+                  "loop": "#/$defs/Loop",
+                  "or": "#/$defs/Inclusive",
+                  "subprocess": "#/$defs/Subprocess",
+                  "unresolved": "#/$defs/Unresolved",
+                  "xor": "#/$defs/Exclusive"
+                },
+                "propertyName": "type"
+              },
+              "oneOf": [
+                {
+                  "$ref": "#/$defs/Activity"
+                },
+                {
+                  "$ref": "#/$defs/Unresolved"
+                },
+                {
+                  "$ref": "#/$defs/Exclusive"
+                },
+                {
+                  "$ref": "#/$defs/Inclusive"
+                },
+                {
+                  "$ref": "#/$defs/Parallel"
+                },
+                {
+                  "$ref": "#/$defs/Loop"
+                },
+                {
+                  "$ref": "#/$defs/Subprocess"
+                }
+              ]
+            },
+            "minItems": 1,
+            "title": "Body",
+            "type": "array"
+          },
+          "continue_condition": {
+            "maxLength": 1000,
+            "minLength": 1,
+            "title": "Continue Condition",
+            "type": "string"
+          },
+          "exit_condition": {
+            "maxLength": 1000,
+            "minLength": 1,
+            "title": "Exit Condition",
+            "type": "string"
+          }
+        },
+        "required": [
+          "type",
+          "entry_lane",
+          "decision_lane",
+          "body",
+          "continue_condition",
+          "exit_condition"
+        ],
+        "title": "Loop",
+        "type": "object"
+      },
+      "Parallel": {
+        "additionalProperties": false,
+        "properties": {
+          "type": {
+            "const": "and",
+            "title": "Type",
+            "type": "string"
+          },
+          "split_lane": {
+            "anyOf": [
+              {
+                "maxLength": 100,
+                "minLength": 1,
+                "pattern": "^[A-Za-z_][A-Za-z0-9_]*$",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Split Lane"
+          },
+          "merge_lane": {
+            "anyOf": [
+              {
+                "maxLength": 100,
+                "minLength": 1,
+                "pattern": "^[A-Za-z_][A-Za-z0-9_]*$",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Merge Lane"
+          },
+          "branches": {
+            "items": {
+              "$ref": "#/$defs/ParallelBranch"
+            },
+            "maxItems": 20,
+            "minItems": 2,
+            "title": "Branches",
+            "type": "array"
+          }
+        },
+        "required": [
+          "type",
+          "split_lane",
+          "merge_lane",
+          "branches"
+        ],
+        "title": "Parallel",
+        "type": "object"
+      },
+      "ParallelBranch": {
+        "additionalProperties": false,
+        "properties": {
+          "steps": {
+            "items": {
+              "discriminator": {
+                "mapping": {
+                  "activity": "#/$defs/Activity",
+                  "and": "#/$defs/Parallel",
+                  "loop": "#/$defs/Loop",
+                  "or": "#/$defs/Inclusive",
+                  "subprocess": "#/$defs/Subprocess",
+                  "unresolved": "#/$defs/Unresolved",
+                  "xor": "#/$defs/Exclusive"
+                },
+                "propertyName": "type"
+              },
+              "oneOf": [
+                {
+                  "$ref": "#/$defs/Activity"
+                },
+                {
+                  "$ref": "#/$defs/Unresolved"
+                },
+                {
+                  "$ref": "#/$defs/Exclusive"
+                },
+                {
+                  "$ref": "#/$defs/Inclusive"
+                },
+                {
+                  "$ref": "#/$defs/Parallel"
+                },
+                {
+                  "$ref": "#/$defs/Loop"
+                },
+                {
+                  "$ref": "#/$defs/Subprocess"
+                }
+              ]
+            },
+            "minItems": 1,
+            "title": "Steps",
+            "type": "array"
+          }
+        },
+        "required": [
+          "steps"
+        ],
+        "title": "ParallelBranch",
+        "type": "object"
+      },
+      "Plan": {
+        "additionalProperties": false,
+        "properties": {
+          "version": {
+            "const": "1.0",
+            "title": "Version",
+            "type": "string"
+          },
+          "status": {
+            "const": "plan",
+            "title": "Status",
+            "type": "string"
+          },
+          "title": {
+            "maxLength": 200,
+            "minLength": 1,
+            "title": "Title",
+            "type": "string"
+          },
+          "lanes": {
+            "items": {
+              "$ref": "#/$defs/Lane"
+            },
+            "maxItems": 100,
+            "title": "Lanes",
+            "type": "array"
+          },
+          "flow": {
+            "$ref": "#/$defs/Flow"
+          }
+        },
+        "required": [
+          "version",
+          "status",
+          "title",
+          "lanes",
+          "flow"
+        ],
+        "title": "Plan",
+        "type": "object"
+      },
+      "Subprocess": {
+        "additionalProperties": false,
+        "properties": {
+          "name": {
+            "maxLength": 1000,
+            "minLength": 1,
+            "title": "Name",
+            "type": "string"
+          },
+          "lane": {
+            "anyOf": [
+              {
+                "maxLength": 100,
+                "minLength": 1,
+                "pattern": "^[A-Za-z_][A-Za-z0-9_]*$",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Lane"
+          },
+          "type": {
+            "const": "subprocess",
+            "title": "Type",
+            "type": "string"
+          },
+          "flow": {
+            "$ref": "#/$defs/Flow"
+          }
+        },
+        "required": [
+          "name",
+          "lane",
+          "type",
+          "flow"
+        ],
+        "title": "Subprocess",
+        "type": "object"
+      },
+      "Unresolved": {
+        "additionalProperties": false,
+        "properties": {
+          "name": {
+            "maxLength": 995,
+            "minLength": 1,
+            "title": "Name",
+            "type": "string"
+          },
+          "lane": {
+            "anyOf": [
+              {
+                "maxLength": 100,
+                "minLength": 1,
+                "pattern": "^[A-Za-z_][A-Za-z0-9_]*$",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Lane"
+          },
+          "type": {
+            "const": "unresolved",
+            "title": "Type",
+            "type": "string"
+          },
+          "known_content": {
+            "maxLength": 1000,
+            "minLength": 1,
+            "title": "Known Content",
+            "type": "string"
+          },
+          "question": {
+            "maxLength": 1000,
+            "minLength": 1,
+            "title": "Question",
+            "type": "string"
+          }
+        },
+        "required": [
+          "name",
+          "lane",
+          "type",
+          "known_content",
+          "question"
+        ],
+        "title": "Unresolved",
+        "type": "object"
+      },
+      "Unsupported": {
+        "additionalProperties": false,
+        "properties": {
+          "version": {
+            "const": "1.0",
+            "title": "Version",
+            "type": "string"
+          },
+          "status": {
+            "const": "unsupported",
+            "title": "Status",
+            "type": "string"
+          },
+          "reason": {
+            "maxLength": 1000,
+            "minLength": 1,
+            "title": "Reason",
+            "type": "string"
+          },
+          "limitations": {
+            "items": {
+              "maxLength": 1000,
+              "minLength": 1,
+              "type": "string"
+            },
+            "minItems": 1,
+            "title": "Limitations",
+            "type": "array"
+          }
+        },
+        "required": [
+          "version",
+          "status",
+          "reason",
+          "limitations"
+        ],
+        "title": "Unsupported",
+        "type": "object"
+      }
+    },
+    "discriminator": {
+      "mapping": {
+        "plan": "#/$defs/Plan",
+        "unsupported": "#/$defs/Unsupported"
+      },
+      "propertyName": "status"
+    },
+    "oneOf": [
+      {
+        "$ref": "#/$defs/Plan"
+      },
+      {
+        "$ref": "#/$defs/Unsupported"
+      }
+    ]
+  },
+  "schema_sha256": "bd07c1c3af8eb4e9fb2cd5e9d1359834205a616e1e1e0e4dd78b77c2c5e033ec",
+  "file_sha256": {
+    "docs/GENERATION_PLAN_1_0_FROZEN.md": "1986fec3f5596f930e1994e576a2bbe7c5e83f4dd3c6d9b738423db4202d9d64",
+    "evaluation/generation/plan_types.py": "63ce51781ec733a5bc83c1a247aecec4ec13b54e6391f6c0b446783a880a03d6",
+    "evaluation/generation/plan_expander.py": "4c8760a4fba9301be3df7716533a65c4de2624eb880a66b4cc9d2dfd8e94acf9",
+    "app/schemas.py": "baa42c44e4d097f392ff687c8279c29c6c7a3f1ef182022bc5e4fbfba5880fc8",
+    "app/services/process_representation.py": "6f57a92213cde803beffb48f21dbef12c3773268b0adc42925481bb49f4c0603",
+    "app/services/process_graph_to_bpmn.py": "303dff8e12619071c529b9a20067578ac6570f0944c783a39f2ee3fd7add8039",
+    "app/services/process_graph_to_bpmn_v11.py": "ca09fc1a1e34204b244e18667cfeaecbbda84031e27b8f7d6412adec6c9613d8",
+    "app/services/generation.py": "5f84c5f319a8c1d9951c6d6c83931a7e6561e925cf54bf0a7996662f9b212397"
+  },
+  "git_head": "d75108a37817b226b9c857e1d2cd6a7430829cb4",
+  "workspace_dirty": true
+}
