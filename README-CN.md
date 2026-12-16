@@ -1,6 +1,6 @@
 # iBPM：大模型辅助的业务流程智能建模系统
 
-[English](README.md)
+[English](README.md) · [在线体验 iBPM](http://43.136.44.241/)
 
 ## 项目简介
 
